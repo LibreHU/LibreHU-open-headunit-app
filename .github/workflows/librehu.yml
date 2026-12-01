@@ -42,35 +42,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Assemble github release APK
-        env:
-          LIBREHU_KEYSTORE_BASE64: ${{ secrets.LIBREHU_KEYSTORE_BASE64 || secrets.LIBREHU_KEYSTORE_B64 }}
-          LIBREHU_KEYSTORE_PASSWORD: ${{ secrets.LIBREHU_KEYSTORE_PASSWORD }}
-          LIBREHU_KEY_PASSWORD: ${{ secrets.LIBREHU_KEY_PASSWORD }}
-        run: |
-          # The LibreHU key: the LIBREHU_KEYSTORE_B64 secret when set, else the one of LibreHU-service.
-          if [ -n "$LIBREHU_KEYSTORE_BASE64" ]; then
-            echo "$LIBREHU_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/librehu.jks"
-          else
-            # Without the secret: the shared LibreHU key of LibreHU-service (keystore/librehu.jks, the one every
-            # LibreHU app is signed with); *.jks files are ignored by git in this repository.
-            curl -fsSL -o "$RUNNER_TEMP/librehu.jks" \
-              https://raw.githubusercontent.com/LibreHU/LibreHU-service/main/keystore/librehu.jks
-          fi
-          export LIBREHU_KEYSTORE="$RUNNER_TEMP/librehu.jks"
-          unset LIBREHU_KEYSTORE_BASE64
-          [ -n "$LIBREHU_KEYSTORE_PASSWORD" ] || unset LIBREHU_KEYSTORE_PASSWORD
-          [ -n "$LIBREHU_KEY_PASSWORD" ] || unset LIBREHU_KEY_PASSWORD
-          ./gradlew :app:assembleGithubRelease --stacktrace
+        # Unsigned here: the next step signs it with the LibreHU apps key 2026.
+        run: ./gradlew :app:assembleGithubRelease --stacktrace
 
-      # LibreHU apps key 2026 by APK key rotation (first LibreHU key -> 2026 key, Android 9+): installed apps update over
-      # it and keep their data; an APK signed with the first key (public) alone can no longer update them. Without the
-      # two secrets the APKs keep the first key, as before.
       - name: LibreHU apps key 2026 (tools/ci/sign_apps_key_2026.sh)
         env:
           LIBREHU_APPS_KEYSTORE_B64: ${{ secrets.LIBREHU_APPS_KEYSTORE_B64 }}
           LIBREHU_APPS_KEYSTORE_PASSWORD: ${{ secrets.LIBREHU_APPS_KEYSTORE_PASSWORD }}
-          LIBREHU_OLD_KEYSTORE: ${{ runner.temp }}/librehu.jks
-          LIBREHU_OLD_KEYSTORE_PASSWORD: ${{ secrets.LIBREHU_KEYSTORE_PASSWORD || 'librehu' }}
         run: tools/ci/sign_apps_key_2026.sh app/build/outputs/apk/github/release/*.apk
 
       - uses: actions/upload-artifact@v4
@@ -93,7 +71,7 @@ jobs:
           cp "$(ls app/build/outputs/apk/github/release/*.apk | head -n1)" "$OUT"
           # An unsigned APK does not install ("Failed to collect certificates"): never publish one.
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | tail -n1)
-          "$APKSIGNER" verify --print-certs "$OUT" || { echo "::error::$OUT is not signed (LIBREHU_KEYSTORE_BASE64 secret missing?)"; exit 1; }
+          "$APKSIGNER" verify --print-certs "$OUT" || { echo "::error::$OUT is not signed (LIBREHU_APPS_KEYSTORE_B64 / _PASSWORD secrets missing?)"; exit 1; }
           # versionCode (upstream's + number of commits, see build.gradle.kts) and versionName of the APK itself, the commit.
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | tail -n1)
           CODE=$("$AAPT" dump badging "$OUT" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")

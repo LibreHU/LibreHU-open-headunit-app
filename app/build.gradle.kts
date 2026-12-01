@@ -117,7 +117,7 @@ android {
         // LibreHU fork: its own package, so that it installs beside Open Headunit and is signed with the
         // LibreHU key (LibreHU-service and the launcher are trusted by signature, see LibreHuAutomationReceiver).
         applicationId = "org.librehu.headunit"
-        minSdk = 16
+        minSdk = 28
         targetSdk = 36
         versionCode = 124 + librehuCommitCount(rootDir)
         versionName = "4.1.0-beta1-" + librehuBranch(rootDir)
@@ -142,11 +142,11 @@ android {
     productFlavors {
         create("playstore") {
             dimension = "distribution"
-            minSdk = 21
+            minSdk = 28
         }
         create("github") {
             dimension = "distribution"
-            // Default minSdk 16 from defaultConfig is used
+            // minSdk 28 of defaultConfig (LibreHU: APK Signature Scheme v3 only, Android 9 and later)
         }
     }
 
@@ -163,13 +163,6 @@ android {
             // storePassword = property("HEADUNIT_KEYSTORE_PASSWORD") as String
             // keyAlias = property("HEADUNIT_KEYSTORE_ALIAS") as String
             // keyPassword = property("HEADUNIT_KEYSTORE_PASSWORD") as String
-        }
-        // LibreHU key, as every LibreHU app: from the CI secrets when set, else keystore/librehu.jks.
-        create("librehu") {
-            storeFile = System.getenv("LIBREHU_KEYSTORE")?.let { file(it) } ?: rootProject.file("keystore/librehu.jks")
-            storePassword = System.getenv("LIBREHU_KEYSTORE_PASSWORD") ?: "librehu"
-            keyAlias = System.getenv("LIBREHU_KEY_ALIAS") ?: "librehu"
-            keyPassword = System.getenv("LIBREHU_KEY_PASSWORD") ?: "librehu"
         }
         create("release") {
             val defaultStoreFile = when {
@@ -217,18 +210,15 @@ android {
                 "proguard-project.txt"
             )
 
+            // LibreHU: unsigned here, signed by the CI with the LibreHU apps key 2026 (tools/ci/sign_apps_key_2026.sh).
             val relConfig = signingConfigs.getByName("release")
-            val librehu = signingConfigs.getByName("librehu")
-            if (librehu.storeFile?.exists() == true) {
-                signingConfig = librehu
-            } else if (relConfig.storeFile != null && relConfig.storeFile!!.exists()) {
+            if (relConfig.storeFile != null && relConfig.storeFile!!.exists()) {
                 signingConfig = relConfig
             }
         }
 
         getByName("debug") {
             // debugging setup
-            if (signingConfigs.getByName("librehu").storeFile?.exists() == true) signingConfig = signingConfigs.getByName("librehu")
         }
     }
 
