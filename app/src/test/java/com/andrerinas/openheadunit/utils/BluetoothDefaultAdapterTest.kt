@@ -15,7 +15,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.ConscryptMode
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, sdk = [23, 35])
+// API 28 (minSdk of the LibreHU fork) and 35
+@Config(application = Application::class, sdk = [28, 35])
 // No TLS is under test; the process-wide Conscrypt provider can poison later plain-JVM TLS.
 @ConscryptMode(ConscryptMode.Mode.OFF)
 class BluetoothDefaultAdapterTest {
