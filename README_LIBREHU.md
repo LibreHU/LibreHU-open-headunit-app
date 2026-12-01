@@ -55,8 +55,8 @@ Captures sur l'émulateur Android 9 (1280×720, 160 dpi comme l'autoradio), sans
   pas repris : marque reservee (voir « Marques » ci-dessous). Pour mettre une autre image sur son autoradio : appui
   long sur l'appli dans LibreHU Launcher → « Changer l'icone ».
 - **Signe avec la cle LibreHU** (la meme que toutes les applis LibreHU) : LibreHU-service et LibreHU Launcher lui
-  font confiance par signature. Les `*.jks` sont ignores par git ici : la CI prend le secret `LIBREHU_KEYSTORE_B64`, ou
-  a defaut telecharge `keystore/librehu.jks` de LibreHU-service ; elle refuse de publier un APK non signe
+  font confiance par signature. La CI signe avec la cle des applis LibreHU 2026
+  (`tools/ci/sign_apps_key_2026.sh`, secrets d'organisation) ; elle refuse de publier un APK non signe
   (`apksigner verify`), qu'Android refuserait (« Failed to collect certificates »).
 - **`LibreHuAutomationReceiver`** : les memes commandes que `AutomationReceiver`, reservees aux applis signees avec
   la cle LibreHU (permission signature `org.librehu.headunit.permission.CONFIGURE`), configuration comprise sans le
