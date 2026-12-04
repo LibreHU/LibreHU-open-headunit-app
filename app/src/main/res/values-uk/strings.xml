@@ -1941,4 +1941,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">Зображення в картці лаунчера (експериментально)</string>
     <string name="librehu_video_card_description">Android Auto показується в картці LibreHU Launcher і керується дотиком (налаштовується й там)</string>
+    <string name="native_aa_enable_bluetooth">Вмикати вибраний Bluetooth-адаптер для Native AA</string>
+    <string name="native_aa_enable_bluetooth_description">Вмикає вибраний адаптер Android перед встановленням з\'єднання. Типово вимкнено.</string>
 </resources>

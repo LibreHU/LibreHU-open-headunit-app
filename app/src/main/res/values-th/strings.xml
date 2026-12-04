@@ -1991,4 +1991,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">ภาพในการ์ดของลอนเชอร์ (ทดลอง)</string>
     <string name="librehu_video_card_description">แสดง Android Auto และใช้งานด้วยการแตะในการ์ดของ LibreHU Launcher (ตั้งค่าที่นั่นได้ด้วย)</string>
+    <string name="native_aa_enable_bluetooth">เปิดใช้อะแดปเตอร์ Bluetooth ที่เลือกสำหรับ Native AA</string>
+    <string name="native_aa_enable_bluetooth_description">เปิดอะแดปเตอร์ Android ที่เลือกก่อนการเจรจาการเชื่อมต่อ ปิดอยู่โดยค่าเริ่มต้น</string>
 </resources>

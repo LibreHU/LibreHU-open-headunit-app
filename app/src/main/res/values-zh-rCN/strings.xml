@@ -1936,4 +1936,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">在启动器卡片中显示画面（实验性）</string>
     <string name="librehu_video_card_description">在 LibreHU Launcher 卡片中显示 Android Auto 并可触控操作（也可在启动器中设置）</string>
+    <string name="native_aa_enable_bluetooth">为 Native AA 启用所选蓝牙适配器</string>
+    <string name="native_aa_enable_bluetooth_description">在连接握手前打开所选的 Android 适配器。默认关闭。</string>
 </resources>

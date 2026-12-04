@@ -1984,4 +1984,6 @@
     <string name="home_hotspot_not_found">Aucun Wi-Fi connecté. Le point d’accès du téléphone est-il activé ?</string>
     <string name="home_wifi_hotspot_hint">Point d’accès du téléphone activé ?</string>
     <string name="home_wifi_off_hint">Activez-le pour vous connecter</string>
+    <string name="native_aa_enable_bluetooth">Activer l\'adaptateur Bluetooth choisi pour Native AA</string>
+    <string name="native_aa_enable_bluetooth_description">Allume l\'adaptateur Android choisi avant la négociation de connexion. Désactivé par défaut.</string>
 </resources>

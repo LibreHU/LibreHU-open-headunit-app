@@ -1940,4 +1940,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">Immagine nella scheda del launcher (sperimentale)</string>
     <string name="librehu_video_card_description">Android Auto mostrato e utilizzabile al tatto nella scheda di LibreHU Launcher (regolabile anche lì)</string>
+    <string name="native_aa_enable_bluetooth">Attiva l\'adattatore Bluetooth selezionato per Native AA</string>
+    <string name="native_aa_enable_bluetooth_description">Accende l\'adattatore Android selezionato prima della negoziazione della connessione. Disattivato per impostazione predefinita.</string>
 </resources>
