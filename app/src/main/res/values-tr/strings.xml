@@ -1933,4 +1933,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">Başlatıcı kartında görüntü (deneysel)</string>
     <string name="librehu_video_card_description">Android Auto, LibreHU Launcher kartında gösterilir ve dokunmayla kullanılır (orada da ayarlanabilir)</string>
+    <string name="native_aa_enable_bluetooth">Native AA için seçili Bluetooth adaptörünü etkinleştir</string>
+    <string name="native_aa_enable_bluetooth_description">Bağlantı anlaşmasından önce seçili Android adaptörünü açar. Varsayılan olarak kapalı.</string>
 </resources>

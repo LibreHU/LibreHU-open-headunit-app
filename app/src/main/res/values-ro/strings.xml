@@ -1936,4 +1936,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">Imagine în cardul launcherului (experimental)</string>
     <string name="librehu_video_card_description">Android Auto afișat și tactil în cardul LibreHU Launcher (se setează și acolo)</string>
+    <string name="native_aa_enable_bluetooth">Activează adaptorul Bluetooth selectat pentru Native AA</string>
+    <string name="native_aa_enable_bluetooth_description">Pornește adaptorul Android selectat înainte de negocierea conexiunii. Dezactivat implicit.</string>
 </resources>

@@ -1932,4 +1932,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">런처 카드에 화면 표시(실험적)</string>
     <string name="librehu_video_card_description">LibreHU Launcher 카드에 Android Auto를 표시하고 터치로 조작합니다(런처에서도 설정 가능)</string>
+    <string name="native_aa_enable_bluetooth">Native AA용으로 선택한 Bluetooth 어댑터 켜기</string>
+    <string name="native_aa_enable_bluetooth_description">연결 협상 전에 선택한 Android 어댑터를 켭니다. 기본값은 꺼짐입니다.</string>
 </resources>

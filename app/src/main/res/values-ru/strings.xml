@@ -1937,4 +1937,6 @@ Open Headunit предоставляется «как есть» без каки
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">Изображение в карточке лаунчера (экспериментально)</string>
     <string name="librehu_video_card_description">Android Auto показывается в карточке LibreHU Launcher и управляется касанием (настраивается и там)</string>
+    <string name="native_aa_enable_bluetooth">Включать выбранный Bluetooth-адаптер для Native AA</string>
+    <string name="native_aa_enable_bluetooth_description">Включает выбранный адаптер Android перед установкой соединения. По умолчанию выключено.</string>
 </resources>

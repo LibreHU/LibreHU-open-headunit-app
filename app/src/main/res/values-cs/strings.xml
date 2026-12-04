@@ -1938,4 +1938,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">Obraz v kartě launcheru (experimentální)</string>
     <string name="librehu_video_card_description">Android Auto zobrazené a ovladatelné dotykem v kartě LibreHU Launcheru (nastavitelné i tam)</string>
+    <string name="native_aa_enable_bluetooth">Zapnout vybraný adaptér Bluetooth pro Native AA</string>
+    <string name="native_aa_enable_bluetooth_description">Zapne vybraný adaptér Androidu před navázáním spojení. Ve výchozím stavu vypnuto.</string>
 </resources>

@@ -1985,4 +1985,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">Gambar di kartu launcher (eksperimental)</string>
     <string name="librehu_video_card_description">Android Auto ditampilkan dan bisa disentuh di kartu LibreHU Launcher (juga bisa diatur di sana)</string>
+    <string name="native_aa_enable_bluetooth">Aktifkan adaptor Bluetooth yang dipilih untuk Native AA</string>
+    <string name="native_aa_enable_bluetooth_description">Menyalakan adaptor Android yang dipilih sebelum negosiasi koneksi. Mati secara default.</string>
 </resources>

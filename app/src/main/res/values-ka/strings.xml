@@ -1923,4 +1923,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">გამოსახულება ლაუნჩერის ბარათში (ექსპერიმენტული)</string>
     <string name="librehu_video_card_description">Android Auto ნაჩვენებია LibreHU Launcher-ის ბარათში და შეხებით იმართება (იქაც რეგულირდება)</string>
+    <string name="native_aa_enable_bluetooth">არჩეული Bluetooth ადაპტერის ჩართვა Native AA-სთვის</string>
+    <string name="native_aa_enable_bluetooth_description">რთავს არჩეულ Android ადაპტერს კავშირის დამყარებამდე. ნაგულისხმევად გამორთულია.</string>
 </resources>

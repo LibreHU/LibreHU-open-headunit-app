@@ -1984,4 +1984,6 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">लॉन्चर कार्ड में तस्वीर (प्रयोगात्मक)</string>
     <string name="librehu_video_card_description">LibreHU Launcher के कार्ड में Android Auto दिखाया जाता है और छूकर चलाया जाता है (वहाँ भी सेट किया जा सकता है)</string>
+    <string name="native_aa_enable_bluetooth">Native AA के लिए चुना गया Bluetooth अडैप्टर चालू करें</string>
+    <string name="native_aa_enable_bluetooth_description">कनेक्शन हैंडशेक से पहले चुना गया Android अडैप्टर चालू करता है। डिफ़ॉल्ट रूप से बंद।</string>
 </resources>
