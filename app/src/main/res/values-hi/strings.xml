@@ -1986,4 +1986,13 @@
     <string name="librehu_video_card_description">LibreHU Launcher के कार्ड में Android Auto दिखाया जाता है और छूकर चलाया जाता है (वहाँ भी सेट किया जा सकता है)</string>
     <string name="native_aa_enable_bluetooth">Native AA के लिए चुना गया Bluetooth अडैप्टर चालू करें</string>
     <string name="native_aa_enable_bluetooth_description">कनेक्शन हैंडशेक से पहले चुना गया Android अडैप्टर चालू करता है। डिफ़ॉल्ट रूप से बंद।</string>
+    <string name="loading_no_files_title">कोई फ़ाइल नहीं मिली</string>
+    <string name="loading_no_media_downloads">डाउनलोड फ़ोल्डर में कोई चित्र या वीडियो नहीं है:\n%1$s\n\nकृपया अपनी फ़ाइल इस फ़ोल्डर में कॉपी करें।</string>
+    <string name="loading_no_media_app">ऐप फ़ोल्डर में कोई मीडिया फ़ाइल नहीं है:\n%1$s\n\nकृपया अपनी स्टार्टअप छवि या वीडियो इस फ़ोल्डर में कॉपी करें।</string>
+    <string name="notif_channel_service">Headunit सेवा</string>
+    <string name="notif_channel_service_desc">स्थायी सेवा सूचना</string>
+    <string name="notif_channel_media">मीडिया प्लेबैक</string>
+    <string name="notif_channel_boot">बूट पर अपने-आप शुरू</string>
+    <string name="notif_channel_boot_desc">बूट के बाद ऐप खोलने के लिए एक बार दिखती है</string>
+    <string name="color_picker_presets">प्रीसेट</string>
 </resources>

@@ -108,20 +108,20 @@ class App : Application(), Application.ActivityLifecycleCallbacks {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            val serviceChannel = NotificationChannel(defaultChannel, "Headunit Service", NotificationManager.IMPORTANCE_LOW)
-            serviceChannel.description = "Persistent service notification"
+            val serviceChannel = NotificationChannel(defaultChannel, getString(R.string.notif_channel_service), NotificationManager.IMPORTANCE_LOW)
+            serviceChannel.description = getString(R.string.notif_channel_service_desc)
             serviceChannel.setShowBadge(false)
             notificationManager.createNotificationChannel(serviceChannel)
 
-            val mediaChannel = NotificationChannel(BackgroundNotification.mediaChannel, "Media Playback", NotificationManager.IMPORTANCE_LOW)
+            val mediaChannel = NotificationChannel(BackgroundNotification.mediaChannel, getString(R.string.notif_channel_media), NotificationManager.IMPORTANCE_LOW)
             mediaChannel.setSound(null, null)
             mediaChannel.setShowBadge(false)
             notificationManager.createNotificationChannel(mediaChannel)
 
             AapNavigation.createNotificationChannel(this)
 
-            val bootChannel = NotificationChannel(bootStartChannel, "Boot Auto-Start", NotificationManager.IMPORTANCE_HIGH)
-            bootChannel.description = "Shown once after boot to open the app"
+            val bootChannel = NotificationChannel(bootStartChannel, getString(R.string.notif_channel_boot), NotificationManager.IMPORTANCE_HIGH)
+            bootChannel.description = getString(R.string.notif_channel_boot_desc)
             bootChannel.setShowBadge(false)
             notificationManager.createNotificationChannel(bootChannel)
         }

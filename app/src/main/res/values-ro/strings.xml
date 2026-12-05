@@ -1938,4 +1938,13 @@
     <string name="librehu_video_card_description">Android Auto afișat și tactil în cardul LibreHU Launcher (se setează și acolo)</string>
     <string name="native_aa_enable_bluetooth">Activează adaptorul Bluetooth selectat pentru Native AA</string>
     <string name="native_aa_enable_bluetooth_description">Pornește adaptorul Android selectat înainte de negocierea conexiunii. Dezactivat implicit.</string>
+    <string name="loading_no_files_title">Nu s-au găsit fișiere</string>
+    <string name="loading_no_media_downloads">Nicio imagine sau video în dosarul Descărcări:\n%1$s\n\nCopiază fișierul în acest dosar.</string>
+    <string name="loading_no_media_app">Niciun fișier media în dosarul aplicației:\n%1$s\n\nCopiază imaginea sau videoclipul de pornire în acest dosar.</string>
+    <string name="notif_channel_service">Serviciu Headunit</string>
+    <string name="notif_channel_service_desc">Notificare permanentă a serviciului</string>
+    <string name="notif_channel_media">Redare media</string>
+    <string name="notif_channel_boot">Pornire automată</string>
+    <string name="notif_channel_boot_desc">Afișată o dată după pornire pentru a deschide aplicația</string>
+    <string name="color_picker_presets">Presetări</string>
 </resources>

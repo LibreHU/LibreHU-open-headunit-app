@@ -1941,4 +1941,13 @@
     <string name="librehu_video_header">LibreHU Launcher</string>
     <string name="librehu_video_card">Bild in der Launcher-Karte (experimentell)</string>
     <string name="librehu_video_card_description">Android Auto in der Karte des LibreHU Launchers angezeigt und bedienbar (auch dort einstellbar)</string>
+    <string name="loading_no_files_title">Keine Dateien gefunden</string>
+    <string name="loading_no_media_downloads">Keine Bilder oder Videos im Downloads-Ordner gefunden:\n%1$s\n\nBitte kopiere deine Datei in dieses Verzeichnis.</string>
+    <string name="loading_no_media_app">Keine Mediendateien im App-Ordner gefunden:\n%1$s\n\nBitte kopiere dein Startbild/Video in dieses Verzeichnis.</string>
+    <string name="notif_channel_service">Headunit-Dienst</string>
+    <string name="notif_channel_service_desc">Dauerhafte Dienstbenachrichtigung</string>
+    <string name="notif_channel_media">Medienwiedergabe</string>
+    <string name="notif_channel_boot">Autostart nach dem Booten</string>
+    <string name="notif_channel_boot_desc">Wird nach dem Booten einmal angezeigt, um die App zu öffnen</string>
+    <string name="color_picker_presets">Vorlagen</string>
 </resources>

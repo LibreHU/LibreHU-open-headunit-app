@@ -1940,4 +1940,13 @@
     <string name="librehu_video_card_description">Android Auto zobrazené a ovladatelné dotykem v kartě LibreHU Launcheru (nastavitelné i tam)</string>
     <string name="native_aa_enable_bluetooth">Zapnout vybraný adaptér Bluetooth pro Native AA</string>
     <string name="native_aa_enable_bluetooth_description">Zapne vybraný adaptér Androidu před navázáním spojení. Ve výchozím stavu vypnuto.</string>
+    <string name="loading_no_files_title">Nenalezeny žádné soubory</string>
+    <string name="loading_no_media_downloads">Ve složce Stažené nejsou žádné obrázky ani videa:\n%1$s\n\nZkopírujte soubor do této složky.</string>
+    <string name="loading_no_media_app">Ve složce aplikace nejsou žádné mediální soubory:\n%1$s\n\nZkopírujte úvodní obrázek nebo video do této složky.</string>
+    <string name="notif_channel_service">Služba Headunit</string>
+    <string name="notif_channel_service_desc">Trvalé oznámení služby</string>
+    <string name="notif_channel_media">Přehrávání médií</string>
+    <string name="notif_channel_boot">Automatické spuštění</string>
+    <string name="notif_channel_boot_desc">Zobrazí se jednou po spuštění k otevření aplikace</string>
+    <string name="color_picker_presets">Předvolby</string>
 </resources>

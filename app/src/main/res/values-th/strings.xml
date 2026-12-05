@@ -1993,4 +1993,13 @@
     <string name="librehu_video_card_description">แสดง Android Auto และใช้งานด้วยการแตะในการ์ดของ LibreHU Launcher (ตั้งค่าที่นั่นได้ด้วย)</string>
     <string name="native_aa_enable_bluetooth">เปิดใช้อะแดปเตอร์ Bluetooth ที่เลือกสำหรับ Native AA</string>
     <string name="native_aa_enable_bluetooth_description">เปิดอะแดปเตอร์ Android ที่เลือกก่อนการเจรจาการเชื่อมต่อ ปิดอยู่โดยค่าเริ่มต้น</string>
+    <string name="loading_no_files_title">ไม่พบไฟล์</string>
+    <string name="loading_no_media_downloads">ไม่มีรูปภาพหรือวิดีโอในโฟลเดอร์ดาวน์โหลด:\n%1$s\n\nโปรดคัดลอกไฟล์ของคุณไปยังโฟลเดอร์นี้</string>
+    <string name="loading_no_media_app">ไม่มีไฟล์สื่อในโฟลเดอร์ของแอป:\n%1$s\n\nโปรดคัดลอกรูปภาพหรือวิดีโอเริ่มต้นไปยังโฟลเดอร์นี้</string>
+    <string name="notif_channel_service">บริการ Headunit</string>
+    <string name="notif_channel_service_desc">การแจ้งเตือนบริการแบบถาวร</string>
+    <string name="notif_channel_media">การเล่นสื่อ</string>
+    <string name="notif_channel_boot">เริ่มอัตโนมัติเมื่อบูต</string>
+    <string name="notif_channel_boot_desc">แสดงหนึ่งครั้งหลังบูตเพื่อเปิดแอป</string>
+    <string name="color_picker_presets">ค่าที่ตั้งไว้</string>
 </resources>

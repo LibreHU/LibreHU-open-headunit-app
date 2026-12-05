@@ -1935,4 +1935,13 @@
     <string name="librehu_video_card_description">Android Auto, LibreHU Launcher kartında gösterilir ve dokunmayla kullanılır (orada da ayarlanabilir)</string>
     <string name="native_aa_enable_bluetooth">Native AA için seçili Bluetooth adaptörünü etkinleştir</string>
     <string name="native_aa_enable_bluetooth_description">Bağlantı anlaşmasından önce seçili Android adaptörünü açar. Varsayılan olarak kapalı.</string>
+    <string name="loading_no_files_title">Dosya bulunamadı</string>
+    <string name="loading_no_media_downloads">İndirilenler klasöründe resim veya video yok:\n%1$s\n\nDosyanızı bu klasöre kopyalayın.</string>
+    <string name="loading_no_media_app">Uygulama klasöründe medya dosyası yok:\n%1$s\n\nAçılış resminizi veya videonuzu bu klasöre kopyalayın.</string>
+    <string name="notif_channel_service">Headunit hizmeti</string>
+    <string name="notif_channel_service_desc">Kalıcı hizmet bildirimi</string>
+    <string name="notif_channel_media">Medya oynatma</string>
+    <string name="notif_channel_boot">Otomatik başlatma</string>
+    <string name="notif_channel_boot_desc">Açılıştan sonra uygulamayı açmak için bir kez gösterilir</string>
+    <string name="color_picker_presets">Hazır ayarlar</string>
 </resources>

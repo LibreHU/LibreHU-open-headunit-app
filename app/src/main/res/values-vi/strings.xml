@@ -1942,4 +1942,13 @@
     <string name="librehu_video_card_description">Android Auto hiển thị và điều khiển cảm ứng trong thẻ của LibreHU Launcher (cũng chỉnh được ở đó)</string>
     <string name="native_aa_enable_bluetooth">Bật bộ chuyển đổi Bluetooth đã chọn cho Native AA</string>
     <string name="native_aa_enable_bluetooth_description">Bật bộ chuyển đổi Android đã chọn trước khi bắt tay kết nối. Mặc định tắt.</string>
+    <string name="loading_no_files_title">Không tìm thấy tệp</string>
+    <string name="loading_no_media_downloads">Không có ảnh hoặc video trong thư mục Tải xuống:\n%1$s\n\nHãy sao chép tệp vào thư mục này.</string>
+    <string name="loading_no_media_app">Không có tệp đa phương tiện trong thư mục ứng dụng:\n%1$s\n\nHãy sao chép ảnh hoặc video khởi động vào thư mục này.</string>
+    <string name="notif_channel_service">Dịch vụ Headunit</string>
+    <string name="notif_channel_service_desc">Thông báo dịch vụ thường trực</string>
+    <string name="notif_channel_media">Phát đa phương tiện</string>
+    <string name="notif_channel_boot">Tự khởi động</string>
+    <string name="notif_channel_boot_desc">Hiện một lần sau khi khởi động để mở ứng dụng</string>
+    <string name="color_picker_presets">Cài đặt sẵn</string>
 </resources>

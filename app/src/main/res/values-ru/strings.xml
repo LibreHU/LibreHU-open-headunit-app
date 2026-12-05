@@ -1939,4 +1939,13 @@ Open Headunit предоставляется «как есть» без каки
     <string name="librehu_video_card_description">Android Auto показывается в карточке LibreHU Launcher и управляется касанием (настраивается и там)</string>
     <string name="native_aa_enable_bluetooth">Включать выбранный Bluetooth-адаптер для Native AA</string>
     <string name="native_aa_enable_bluetooth_description">Включает выбранный адаптер Android перед установкой соединения. По умолчанию выключено.</string>
+    <string name="loading_no_files_title">Файлы не найдены</string>
+    <string name="loading_no_media_downloads">В папке «Загрузки» нет изображений и видео:\n%1$s\n\nСкопируйте файл в эту папку.</string>
+    <string name="loading_no_media_app">В папке приложения нет медиафайлов:\n%1$s\n\nСкопируйте изображение или видео заставки в эту папку.</string>
+    <string name="notif_channel_service">Сервис Headunit</string>
+    <string name="notif_channel_service_desc">Постоянное уведомление сервиса</string>
+    <string name="notif_channel_media">Воспроизведение медиа</string>
+    <string name="notif_channel_boot">Автозапуск</string>
+    <string name="notif_channel_boot_desc">Показывается один раз после загрузки, чтобы открыть приложение</string>
+    <string name="color_picker_presets">Предустановки</string>
 </resources>

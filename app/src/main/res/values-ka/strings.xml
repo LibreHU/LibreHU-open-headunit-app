@@ -1925,4 +1925,13 @@
     <string name="librehu_video_card_description">Android Auto ნაჩვენებია LibreHU Launcher-ის ბარათში და შეხებით იმართება (იქაც რეგულირდება)</string>
     <string name="native_aa_enable_bluetooth">არჩეული Bluetooth ადაპტერის ჩართვა Native AA-სთვის</string>
     <string name="native_aa_enable_bluetooth_description">რთავს არჩეულ Android ადაპტერს კავშირის დამყარებამდე. ნაგულისხმევად გამორთულია.</string>
+    <string name="loading_no_files_title">ფაილები ვერ მოიძებნა</string>
+    <string name="loading_no_media_downloads">ჩამოტვირთვების საქაღალდეში სურათი ან ვიდეო არ არის:\n%1$s\n\nდააკოპირეთ ფაილი ამ საქაღალდეში.</string>
+    <string name="loading_no_media_app">აპის საქაღალდეში მედიაფაილი არ არის:\n%1$s\n\nდააკოპირეთ გაშვების სურათი ან ვიდეო ამ საქაღალდეში.</string>
+    <string name="notif_channel_service">Headunit სერვისი</string>
+    <string name="notif_channel_service_desc">სერვისის მუდმივი შეტყობინება</string>
+    <string name="notif_channel_media">მედიის დაკვრა</string>
+    <string name="notif_channel_boot">ავტომატური გაშვება</string>
+    <string name="notif_channel_boot_desc">ჩატვირთვის შემდეგ ერთხელ ჩანს აპის გასახსნელად</string>
+    <string name="color_picker_presets">წინასწარი პარამეტრები</string>
 </resources>
