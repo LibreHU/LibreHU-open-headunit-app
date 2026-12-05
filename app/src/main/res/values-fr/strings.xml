@@ -1986,4 +1986,13 @@
     <string name="home_wifi_off_hint">Activez-le pour vous connecter</string>
     <string name="native_aa_enable_bluetooth">Activer l\'adaptateur Bluetooth choisi pour Native AA</string>
     <string name="native_aa_enable_bluetooth_description">Allume l\'adaptateur Android choisi avant la négociation de connexion. Désactivé par défaut.</string>
+    <string name="loading_no_files_title">Aucun fichier trouvé</string>
+    <string name="loading_no_media_downloads">Aucune image ni vidéo dans le dossier Téléchargements :\n%1$s\n\nCopiez votre fichier dans ce dossier.</string>
+    <string name="loading_no_media_app">Aucun fichier multimédia dans le dossier de l\'appli :\n%1$s\n\nCopiez votre image ou vidéo de démarrage dans ce dossier.</string>
+    <string name="notif_channel_service">Service Headunit</string>
+    <string name="notif_channel_service_desc">Notification permanente du service</string>
+    <string name="notif_channel_media">Lecture multimédia</string>
+    <string name="notif_channel_boot">Démarrage automatique</string>
+    <string name="notif_channel_boot_desc">Affichée une fois après le démarrage pour ouvrir l\'appli</string>
+    <string name="color_picker_presets">Préréglages</string>
 </resources>

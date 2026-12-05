@@ -1944,4 +1944,13 @@
     <string name="librehu_video_card_description">Android Auto getoond en bedienbaar in de kaart van LibreHU Launcher (ook daar in te stellen)</string>
     <string name="native_aa_enable_bluetooth">De gekozen Bluetooth-adapter inschakelen voor Native AA</string>
     <string name="native_aa_enable_bluetooth_description">Zet de gekozen Android-adapter aan vóór de verbindingsonderhandeling. Standaard uit.</string>
+    <string name="loading_no_files_title">Geen bestanden gevonden</string>
+    <string name="loading_no_media_downloads">Geen afbeeldingen of video\'s in de map Downloads:\n%1$s\n\nKopieer je bestand naar deze map.</string>
+    <string name="loading_no_media_app">Geen mediabestanden in de app-map:\n%1$s\n\nKopieer je opstartafbeelding of -video naar deze map.</string>
+    <string name="notif_channel_service">Headunit-service</string>
+    <string name="notif_channel_service_desc">Vaste servicemelding</string>
+    <string name="notif_channel_media">Media afspelen</string>
+    <string name="notif_channel_boot">Automatisch starten</string>
+    <string name="notif_channel_boot_desc">Eén keer getoond na het opstarten om de app te openen</string>
+    <string name="color_picker_presets">Voorinstellingen</string>
 </resources>

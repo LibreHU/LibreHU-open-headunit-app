@@ -1934,4 +1934,13 @@
     <string name="librehu_video_card_description">LibreHU Launcher 카드에 Android Auto를 표시하고 터치로 조작합니다(런처에서도 설정 가능)</string>
     <string name="native_aa_enable_bluetooth">Native AA용으로 선택한 Bluetooth 어댑터 켜기</string>
     <string name="native_aa_enable_bluetooth_description">연결 협상 전에 선택한 Android 어댑터를 켭니다. 기본값은 꺼짐입니다.</string>
+    <string name="loading_no_files_title">파일을 찾을 수 없습니다</string>
+    <string name="loading_no_media_downloads">다운로드 폴더에 이미지나 동영상이 없습니다:\n%1$s\n\n이 폴더에 파일을 복사하세요.</string>
+    <string name="loading_no_media_app">앱 폴더에 미디어 파일이 없습니다:\n%1$s\n\n시작 이미지나 동영상을 이 폴더에 복사하세요.</string>
+    <string name="notif_channel_service">Headunit 서비스</string>
+    <string name="notif_channel_service_desc">상시 서비스 알림</string>
+    <string name="notif_channel_media">미디어 재생</string>
+    <string name="notif_channel_boot">부팅 시 자동 시작</string>
+    <string name="notif_channel_boot_desc">부팅 후 앱을 열기 위해 한 번 표시됩니다</string>
+    <string name="color_picker_presets">프리셋</string>
 </resources>

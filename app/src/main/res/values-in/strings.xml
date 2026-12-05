@@ -1987,4 +1987,13 @@
     <string name="librehu_video_card_description">Android Auto ditampilkan dan bisa disentuh di kartu LibreHU Launcher (juga bisa diatur di sana)</string>
     <string name="native_aa_enable_bluetooth">Aktifkan adaptor Bluetooth yang dipilih untuk Native AA</string>
     <string name="native_aa_enable_bluetooth_description">Menyalakan adaptor Android yang dipilih sebelum negosiasi koneksi. Mati secara default.</string>
+    <string name="loading_no_files_title">Tidak ada file</string>
+    <string name="loading_no_media_downloads">Tidak ada gambar atau video di folder Download:\n%1$s\n\nSalin file Anda ke folder ini.</string>
+    <string name="loading_no_media_app">Tidak ada file media di folder aplikasi:\n%1$s\n\nSalin gambar atau video awal Anda ke folder ini.</string>
+    <string name="notif_channel_service">Layanan Headunit</string>
+    <string name="notif_channel_service_desc">Notifikasi layanan tetap</string>
+    <string name="notif_channel_media">Pemutaran media</string>
+    <string name="notif_channel_boot">Mulai otomatis</string>
+    <string name="notif_channel_boot_desc">Ditampilkan sekali setelah booting untuk membuka aplikasi</string>
+    <string name="color_picker_presets">Preset</string>
 </resources>

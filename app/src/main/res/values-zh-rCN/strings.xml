@@ -1938,4 +1938,13 @@
     <string name="librehu_video_card_description">在 LibreHU Launcher 卡片中显示 Android Auto 并可触控操作（也可在启动器中设置）</string>
     <string name="native_aa_enable_bluetooth">为 Native AA 启用所选蓝牙适配器</string>
     <string name="native_aa_enable_bluetooth_description">在连接握手前打开所选的 Android 适配器。默认关闭。</string>
+    <string name="loading_no_files_title">未找到文件</string>
+    <string name="loading_no_media_downloads">下载文件夹中没有图片或视频：\n%1$s\n\n请将文件复制到此文件夹。</string>
+    <string name="loading_no_media_app">应用文件夹中没有媒体文件：\n%1$s\n\n请将启动图片或视频复制到此文件夹。</string>
+    <string name="notif_channel_service">Headunit 服务</string>
+    <string name="notif_channel_service_desc">常驻服务通知</string>
+    <string name="notif_channel_media">媒体播放</string>
+    <string name="notif_channel_boot">开机自启动</string>
+    <string name="notif_channel_boot_desc">开机后显示一次，用于打开应用</string>
+    <string name="color_picker_presets">预设</string>
 </resources>

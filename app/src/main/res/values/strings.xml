@@ -2018,4 +2018,13 @@
     <string name="home_hotspot_not_found">No WiFi joined. Is the phone’s hotspot on?</string>
     <string name="home_wifi_hotspot_hint">Is the phone’s hotspot on?</string>
     <string name="home_wifi_off_hint">Turn it on to connect</string>
+    <string name="loading_no_files_title">No files found</string>
+    <string name="loading_no_media_downloads">No images or videos found in Downloads folder:\n%1$s\n\nPlease copy your file to this directory.</string>
+    <string name="loading_no_media_app">No media files found in app folder:\n%1$s\n\nPlease copy your startup image/video to this directory.</string>
+    <string name="notif_channel_service">Headunit Service</string>
+    <string name="notif_channel_service_desc">Persistent service notification</string>
+    <string name="notif_channel_media">Media Playback</string>
+    <string name="notif_channel_boot">Boot Auto-Start</string>
+    <string name="notif_channel_boot_desc">Shown once after boot to open the app</string>
+    <string name="color_picker_presets">Presets</string>
 </resources>
