@@ -426,7 +426,9 @@ internal class AapControlService(
         private val aapAudio: AapAudio,
         private val settings: Settings,
         private val context: Context,
-        private val bluetoothControl: AapBluetoothControl): AapControl {
+        // LibreHU fork: the LibreHU pairing assistance; null (Open Headunit's own tests) keeps Open Headunit's
+        // announcement, the same as the assistance switched off.
+        private val bluetoothControl: AapBluetoothControl? = null): AapControl {
 
     // Configuration indices must keep their meaning throughout the connection, including
     // repeated discovery requests after the settings screen has been opened.
@@ -511,7 +513,7 @@ internal class AapControlService(
             val contract = checkNotNull(aapTransport.galContract) { "Service discovery before GAL agreement" }
             // LibreHU fork: the pairing methods of the LibreHU pairing assistance (AapBluetoothControl) when it is on.
             ServiceDiscoveryResponse(context, aapAudio.sessionConfig, aapTransport, contract,
-                bluetoothControl.pairingMethods()).also {
+                bluetoothControl?.pairingMethods() ?: ServiceDiscoveryResponse.DEFAULT_PAIRING_METHODS).also {
                 aapTransport.mediaSessions.advertise(contract.media, it.mediaOffer)
                 aapTransport.sensorSubscriptions.advertise(it.sensorTypes)
                 aapTransport.bluetoothControl.advertise(it.bluetoothAddress)

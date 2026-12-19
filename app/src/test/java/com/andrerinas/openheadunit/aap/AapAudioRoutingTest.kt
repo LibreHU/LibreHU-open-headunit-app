@@ -13,6 +13,7 @@ import com.andrerinas.openheadunit.decoder.audio.PlaybackFocusPolicy
 import com.andrerinas.openheadunit.utils.Settings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.*
@@ -215,6 +216,7 @@ class AapAudioRoutingTest {
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, sdk = [23])
 @ConscryptMode(ConscryptMode.Mode.OFF)
+@Ignore("LibreHU fork: minSdk 28, the API 23-25 focus path never runs (Robolectric cannot load the app on 23)")
 class AapAudioLegacyFocusRoutingTest {
 
     private fun audio(carUsages: Boolean, separate: Boolean = true): Pair<AapAudio, AudioManager> {

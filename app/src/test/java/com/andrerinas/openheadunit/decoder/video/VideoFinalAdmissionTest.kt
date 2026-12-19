@@ -14,7 +14,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, sdk = [23])
+// LibreHU fork: API 28, the fork's minSdk (Robolectric cannot load the app below it; upstream runs it on 23).
+@Config(application = Application::class, sdk = [28])
 class VideoFinalAdmissionTest {
     private fun field(owner: Any, name: String) = owner.javaClass.getDeclaredField(name).apply { isAccessible = true }
     private val initial = GalRuntimeOptions(videoTiming = GalRuntimeOptions.VideoTiming(100_000_000, 250_000_000))
