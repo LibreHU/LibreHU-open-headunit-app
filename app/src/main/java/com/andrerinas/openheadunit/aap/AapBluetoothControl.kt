@@ -142,6 +142,9 @@ internal class AapBluetoothControl(
     }
 
     /** Kept in one instance with the request handler so discovery cannot promise another backend. */
+    /** True when this LibreHU pairing assistance answers the Bluetooth channel (AapControl routes ID_BTH here). */
+    val handlesPairing: Boolean get() = registered && !closed.get()
+
     fun pairingMethods(): List<BluetoothPairingMethod> = if (registered) {
         // AA chooses PIN if both methods are offered. We can forward Android's numeric
         // comparison key, but cannot obtain a vendor module's private PIN from this adapter.

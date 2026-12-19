@@ -185,7 +185,7 @@ class AapPresentationTest {
             AapNavigationHelper(context).sendFullNavigationBroadcast(AapNavigationHelper.NavigationSnapshot(), 2)
             // The public intent has no STOP event field. Its existing clear representation is
             // empty roads, UNKNOWN nextEventType, and absent distance/time/turn/destination data.
-            assertEquals(listOf(null, null, "", 0, "Unknown", null, null, null, null, null, null, ""), arguments)
+            assertEquals(listOf(null, null, "", 0, "Unknown", null, null, null, null, null, null, "", ""), arguments)
             // LibreHU fork: sent with the permission this package declares, not the contract's upstream one.
             verify(context).sendBroadcast(intents.constructed().single(),
                 "${com.andrerinas.openheadunit.BuildConfig.APPLICATION_ID}.permission.NAVIGATION_UPDATE")

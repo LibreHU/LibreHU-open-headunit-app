@@ -1,5 +1,6 @@
 package com.andrerinas.openheadunit.main
 
+import com.andrerinas.openheadunit.connection.carplaynative.wireless.CarPlayWirelessLink
 import com.andrerinas.openheadunit.aap.protocol.messages.BluetoothAnnouncePolicy
 import com.andrerinas.openheadunit.connection.wifi.HeadunitServerNetwork
 import com.andrerinas.openheadunit.connection.wifi.WifiLauncherMode
@@ -19,6 +20,7 @@ import com.andrerinas.openheadunit.utils.Settings
 class SettingsPendingCopy {
     var useGps: Boolean? = null
     var showNavigationNotifications: Boolean? = null
+    var navigationUpdateSharePackages: Set<String>? = null
     var syncMediaSessionAaMetadata: Boolean? = null
     var autoResumePlaybackOnReconnect: Boolean? = null
     var resolution: Int? = null
@@ -31,10 +33,12 @@ class SettingsPendingCopy {
     var forceSoftware: Boolean? = null
     var softwareVideoDecoder: Settings.SoftwareVideoDecoder? = null
     var videoCodec: String? = null
+    var galCompatibilityMode: Boolean? = null
     var fpsLimit: Int? = null
     var bluetoothAddress: String? = null
     var bluetoothAnnounceSkip: Boolean? = null
     var enableAudioSink: Boolean? = null
+    var mapsAudioOnly: Boolean? = null
     var staticAudioFocus: Boolean? = null
     var playbackFocusMode: PlaybackFocusPolicy.Mode? = null
     var useAacAudio: Boolean? = null
@@ -49,6 +53,7 @@ class SettingsPendingCopy {
     var audioMatchingMode: com.andrerinas.openheadunit.decoder.audio.AudioTimeCorrectionMode? = null
     var useLibusb: Boolean? = null
     var listenForUsbDevices: Boolean? = null
+    var autoRequestUsbPermission: Boolean? = null
     var usbWirelessDongle: Boolean? = null
     var audioQueueCapacity: Int? = null
     var showToastMessages: Boolean? = null
@@ -59,9 +64,15 @@ class SettingsPendingCopy {
     var debugVideoLowLatency: Boolean? = null
     var allowExternalConfiguration: Boolean? = null
     var keepDummyVpnDuringSession: Boolean? = null
+    var carPlayBoxEnabled: Boolean? = null
+    var carPlayNativeEnabled: Boolean? = null
+    var carPlayWirelessLink: CarPlayWirelessLink? = null
+    var carPlayNetworkSsid: String? = null
+    var carPlayNetworkPassword: String? = null
     var wifiConnectionMode: WifiLauncherMode? = null
     var helperConnectionStrategy: HelperStrategy? = null
     var autoEnableHotspot: Boolean? = null
+    var useSystemHotspot: Boolean? = null
     var headunitServerNetwork: HeadunitServerNetwork? = null
     var headunitServerAutoWifiScan: Boolean? = null
     var waitForWifi: Boolean? = null
@@ -72,12 +83,12 @@ class SettingsPendingCopy {
     var externalBtZbtTransport: Boolean? = null
     var externalBtBlinkTransport: Boolean? = null
     var externalBtZjSocketTransport: Boolean? = null
+    var externalBtSudingTransport: Boolean? = null
     var nativeApTransport: NativeStrategy? = null
     var nativeDriverSelectionMode: NativeDriverSelectionPolicy.Mode? = null
     var nativeDriverSelectionTimeout: Int? = null
-    var nativePreferredDeviceMac: String? = null
-    var nativePokeBtMacs: Set<String>? = null
-    var nativePokeAllPaired: Boolean? = null
+    var nativePhonesList: List<String>? = null
+    var nativeOnlyListedPhones: Boolean? = null
     var wifiDirectBand: Int? = null
     var wifiDirectStableIdentity: Boolean? = null
     var wifiDirectGroupIdentity: StoredP2pIdentity? = null
@@ -97,13 +108,17 @@ class SettingsPendingCopy {
     var floatingButtonXPercent: Int? = null
     var floatingButtonYPercent: Int? = null
     var aaExitAction: Settings.ExitAction? = null
+    var exitStopsEverything: Boolean? = null
     var videoFitMode: Settings.VideoFitMode? = null
-    var forcedScale: Boolean? = null
     var hudMirroring: Boolean? = null
     var killOnDisconnect: Boolean? = null
     var autoKillOemApps: Boolean? = null
     var raiseProjectionDuringCall: Boolean? = null
+    var keepCallsOnPhone: Boolean? = null
     var showOverLockScreen: Boolean? = null
+    var nightOverlayWhileLocked: Boolean? = null
+    var lockedGestures: Boolean? = null
+    var relockIdleSeconds: Int? = null
     var insetLeft: Int? = null
     var insetTop: Int? = null
     var insetRight: Int? = null
@@ -114,10 +129,12 @@ class SettingsPendingCopy {
     var hideBatteryLevel: Boolean? = null
     var hidePhoneSignal: Boolean? = null
     var hideClock: Boolean? = null
+    var hideExitButton: Boolean? = null
 
     fun loadFrom(settings: Settings) {
         useGps = settings.useGpsForNavigation
         showNavigationNotifications = settings.showNavigationNotifications
+        navigationUpdateSharePackages = settings.navigationUpdateSharePackages
         syncMediaSessionAaMetadata = settings.syncMediaSessionWithAaMetadata
         autoResumePlaybackOnReconnect = settings.autoResumePlaybackOnReconnect
         resolution = settings.resolutionId
@@ -130,10 +147,12 @@ class SettingsPendingCopy {
         forceSoftware = settings.forceSoftwareDecoding
         softwareVideoDecoder = settings.softwareVideoDecoder
         videoCodec = settings.videoCodec
+        galCompatibilityMode = settings.galCompatibilityMode
         fpsLimit = settings.fpsLimit
         bluetoothAddress = settings.bluetoothAddress
         bluetoothAnnounceSkip = BluetoothAnnouncePolicy.isSkip(settings.bluetoothAnnounceMode)
         enableAudioSink = settings.enableAudioSink
+        mapsAudioOnly = settings.mapsAudioOnly
         staticAudioFocus = settings.staticAudioFocus
         playbackFocusMode = settings.playbackFocusMode
         useAacAudio = settings.useAacAudio
@@ -148,6 +167,7 @@ class SettingsPendingCopy {
         audioMatchingMode = settings.audioMatchingMode
         useLibusb = settings.useLibusb
         listenForUsbDevices = settings.listenForUsbDevices
+        autoRequestUsbPermission = settings.autoRequestUsbPermission
         usbWirelessDongle = settings.usbWirelessDongle
         audioQueueCapacity = settings.audioQueueCapacity
         showToastMessages = settings.showToastMessages
@@ -158,9 +178,15 @@ class SettingsPendingCopy {
         debugVideoLowLatency = settings.debugVideoLowLatency
         allowExternalConfiguration = settings.allowExternalConfiguration
         keepDummyVpnDuringSession = settings.keepDummyVpnDuringSession
+        carPlayBoxEnabled = settings.carPlayBoxEnabled
+        carPlayNativeEnabled = settings.carPlayNativeEnabled
+        carPlayWirelessLink = settings.carPlayWirelessLink
+        carPlayNetworkSsid = settings.carPlayNetworkSsid
+        carPlayNetworkPassword = settings.carPlayNetworkPassword
         wifiConnectionMode = settings.wifiConnectionMode
         helperConnectionStrategy = settings.helperConnectionStrategy
         autoEnableHotspot = settings.autoEnableHotspot
+        useSystemHotspot = settings.useSystemHotspot
         headunitServerNetwork = settings.headunitServerNetwork
         headunitServerAutoWifiScan = settings.headunitServerAutoWifiScan
         waitForWifi = settings.waitForWifiBeforeWifiDirect
@@ -171,12 +197,12 @@ class SettingsPendingCopy {
         externalBtZbtTransport = settings.externalBtZbtTransport
         externalBtBlinkTransport = settings.externalBtBlinkTransport
         externalBtZjSocketTransport = settings.externalBtZjSocketTransport
+        externalBtSudingTransport = settings.externalBtSudingTransport
         nativeApTransport = settings.nativeApStrategy
         nativeDriverSelectionMode = settings.nativeDriverSelectionMode
         nativeDriverSelectionTimeout = settings.nativeDriverSelectionTimeoutSec
-        nativePreferredDeviceMac = settings.nativePreferredDeviceMac
-        nativePokeBtMacs = settings.nativePokeBtMacs
-        nativePokeAllPaired = settings.nativePokeAllPairedDevices
+        nativePhonesList = settings.nativePhonesList
+        nativeOnlyListedPhones = settings.nativeOnlyListedPhones
         wifiDirectBand = settings.wifiDirectBand
         wifiDirectStableIdentity = settings.wifiDirectStableIdentity
         wifiDirectGroupIdentity = settings.wifiDirectGroupIdentity
@@ -196,13 +222,17 @@ class SettingsPendingCopy {
         floatingButtonXPercent = settings.floatingButtonXPercent
         floatingButtonYPercent = settings.floatingButtonYPercent
         aaExitAction = settings.rawAaExitAction
+        exitStopsEverything = settings.exitStopsEverything
         videoFitMode = settings.videoFitMode
-        forcedScale = settings.forcedScale
         hudMirroring = settings.hudMirroring
         killOnDisconnect = settings.rawKillOnDisconnect
         autoKillOemApps = settings.autoKillOemApps
         raiseProjectionDuringCall = settings.raiseProjectionDuringCall
+        keepCallsOnPhone = settings.keepCallsOnPhone
         showOverLockScreen = settings.showOverLockScreen
+        nightOverlayWhileLocked = settings.nightOverlayWhileLocked
+        lockedGestures = settings.lockedGestures
+        relockIdleSeconds = settings.relockIdleSeconds
         insetLeft = settings.insetLeft
         insetTop = settings.insetTop
         insetRight = settings.insetRight
@@ -213,11 +243,26 @@ class SettingsPendingCopy {
         hideBatteryLevel = settings.hideBatteryLevel
         hidePhoneSignal = settings.hidePhoneSignal
         hideClock = settings.hideClock
+        hideExitButton = settings.hideExitButton
+    }
+
+    /**
+     * Writes the native CarPlay switch and the wireless link only when the user changed them, so a default stays live
+     * (ADR 0001). True when the link changed, so the caller restarts the wireless listener.
+     */
+    fun saveCarPlayNativeTo(settings: Settings): Boolean {
+        carPlayNativeEnabled?.let { if (it != settings.carPlayNativeEnabled) settings.carPlayNativeEnabled = it }
+        var linkChanged = false
+        carPlayWirelessLink?.let { if (it != settings.carPlayWirelessLink) { settings.carPlayWirelessLink = it; linkChanged = true } }
+        carPlayNetworkSsid?.let { if (it != settings.carPlayNetworkSsid) { settings.carPlayNetworkSsid = it; linkChanged = true } }
+        carPlayNetworkPassword?.let { if (it != settings.carPlayNetworkPassword) { settings.carPlayNetworkPassword = it; linkChanged = true } }
+        return linkChanged
     }
 
     fun differsFrom(settings: Settings): Boolean =
         useGps != settings.useGpsForNavigation ||
         showNavigationNotifications != settings.showNavigationNotifications ||
+        navigationUpdateSharePackages != settings.navigationUpdateSharePackages ||
         syncMediaSessionAaMetadata != settings.syncMediaSessionWithAaMetadata ||
         autoResumePlaybackOnReconnect != settings.autoResumePlaybackOnReconnect ||
         resolution != settings.resolutionId ||
@@ -230,10 +275,12 @@ class SettingsPendingCopy {
         forceSoftware != settings.forceSoftwareDecoding ||
         softwareVideoDecoder != settings.softwareVideoDecoder ||
         videoCodec != settings.videoCodec ||
+        galCompatibilityMode != settings.galCompatibilityMode ||
         fpsLimit != settings.fpsLimit ||
         bluetoothAddress != settings.bluetoothAddress ||
         bluetoothAnnounceSkip != BluetoothAnnouncePolicy.isSkip(settings.bluetoothAnnounceMode) ||
         enableAudioSink != settings.enableAudioSink ||
+        mapsAudioOnly != settings.mapsAudioOnly ||
         staticAudioFocus != settings.staticAudioFocus ||
         playbackFocusMode != settings.playbackFocusMode ||
         useAacAudio != settings.useAacAudio ||
@@ -248,6 +295,7 @@ class SettingsPendingCopy {
         audioMatchingMode != settings.audioMatchingMode ||
         useLibusb != settings.useLibusb ||
         listenForUsbDevices != settings.listenForUsbDevices ||
+        autoRequestUsbPermission != settings.autoRequestUsbPermission ||
         usbWirelessDongle != settings.usbWirelessDongle ||
         audioQueueCapacity != settings.audioQueueCapacity ||
         showToastMessages != settings.showToastMessages ||
@@ -258,9 +306,15 @@ class SettingsPendingCopy {
         debugVideoLowLatency != settings.debugVideoLowLatency ||
         allowExternalConfiguration != settings.allowExternalConfiguration ||
         keepDummyVpnDuringSession != settings.keepDummyVpnDuringSession ||
+        carPlayBoxEnabled != settings.carPlayBoxEnabled ||
+        carPlayNativeEnabled != settings.carPlayNativeEnabled ||
+        carPlayWirelessLink != settings.carPlayWirelessLink ||
+        carPlayNetworkSsid != settings.carPlayNetworkSsid ||
+        carPlayNetworkPassword != settings.carPlayNetworkPassword ||
         wifiConnectionMode != settings.wifiConnectionMode ||
         helperConnectionStrategy != settings.helperConnectionStrategy ||
         autoEnableHotspot != settings.autoEnableHotspot ||
+        useSystemHotspot != settings.useSystemHotspot ||
         headunitServerNetwork != settings.headunitServerNetwork ||
         headunitServerAutoWifiScan != settings.headunitServerAutoWifiScan ||
         waitForWifi != settings.waitForWifiBeforeWifiDirect ||
@@ -271,12 +325,12 @@ class SettingsPendingCopy {
         externalBtZbtTransport != settings.externalBtZbtTransport ||
         externalBtBlinkTransport != settings.externalBtBlinkTransport ||
         externalBtZjSocketTransport != settings.externalBtZjSocketTransport ||
+        externalBtSudingTransport != settings.externalBtSudingTransport ||
         nativeApTransport != settings.nativeApStrategy ||
         nativeDriverSelectionMode != settings.nativeDriverSelectionMode ||
         nativeDriverSelectionTimeout != settings.nativeDriverSelectionTimeoutSec ||
-        nativePreferredDeviceMac != settings.nativePreferredDeviceMac ||
-        nativePokeBtMacs != settings.nativePokeBtMacs ||
-        nativePokeAllPaired != settings.nativePokeAllPairedDevices ||
+        nativePhonesList != settings.nativePhonesList ||
+        nativeOnlyListedPhones != settings.nativeOnlyListedPhones ||
         wifiDirectBand != settings.wifiDirectBand ||
         wifiDirectStableIdentity != settings.wifiDirectStableIdentity ||
         wifiDirectGroupIdentity != settings.wifiDirectGroupIdentity ||
@@ -296,13 +350,17 @@ class SettingsPendingCopy {
         floatingButtonXPercent != settings.floatingButtonXPercent ||
         floatingButtonYPercent != settings.floatingButtonYPercent ||
         aaExitAction != settings.rawAaExitAction ||
+        exitStopsEverything != settings.exitStopsEverything ||
         videoFitMode != settings.videoFitMode ||
-        forcedScale != settings.forcedScale ||
         hudMirroring != settings.hudMirroring ||
         killOnDisconnect != settings.rawKillOnDisconnect ||
         autoKillOemApps != settings.autoKillOemApps ||
         raiseProjectionDuringCall != settings.raiseProjectionDuringCall ||
+        keepCallsOnPhone != settings.keepCallsOnPhone ||
         showOverLockScreen != settings.showOverLockScreen ||
+        nightOverlayWhileLocked != settings.nightOverlayWhileLocked ||
+        lockedGestures != settings.lockedGestures ||
+        relockIdleSeconds != settings.relockIdleSeconds ||
         insetLeft != settings.insetLeft ||
         insetTop != settings.insetTop ||
         insetRight != settings.insetRight ||
@@ -312,5 +370,6 @@ class SettingsPendingCopy {
         systemVolumeOffset != settings.systemVolumeOffset ||
         hideBatteryLevel != settings.hideBatteryLevel ||
         hidePhoneSignal != settings.hidePhoneSignal ||
-        hideClock != settings.hideClock
+        hideClock != settings.hideClock ||
+        hideExitButton != settings.hideExitButton
 }
