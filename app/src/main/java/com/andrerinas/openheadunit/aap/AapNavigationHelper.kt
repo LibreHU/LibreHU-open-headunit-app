@@ -4,6 +4,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.os.SystemClock
 import android.text.format.DateFormat
@@ -11,12 +12,15 @@ import androidx.core.app.NotificationCompat
 import com.andrerinas.openheadunit.R
 import com.andrerinas.openheadunit.aap.protocol.proto.NavigationStatus
 import com.andrerinas.openheadunit.contract.NavigationUpdateIntent
+import com.andrerinas.openheadunit.utils.NavigationShareControl
 import java.util.Date
 import com.andrerinas.openheadunit.aap.protocol.proto.NavigationStatus.NextTurnDetail.NextEvent as LegacyNextEvent
 import com.andrerinas.openheadunit.aap.protocol.proto.NavigationStatus.NextTurnDetail.Side as LegacySide
 
 class AapNavigationHelper(
     private val context: Context,
+    /** The apps the user named in Settings; see [NavigationUpdateSharePolicy]. */
+    private val sharePackages: () -> Set<String> = { emptySet() },
     private val onNavigationUpdate: ((NightOverlayState.Navigation?) -> Unit)? = null
 ) {
     data class TimedMessage<T>(
@@ -45,6 +49,7 @@ class AapNavigationHelper(
         val timeSeconds: Int?,
         val road: String,
         val currentRoad: String,
+        val destination: String,
         @Deprecated(
             message = "Legacy NextTurnDetail.NextEvent wire value; remove with NavigationUpdateIntent.nextEventType and maneuverTypeToLegacyNextEvent.",
             level = DeprecationLevel.WARNING
@@ -122,14 +127,25 @@ class AapNavigationHelper(
             totalDistanceMeters = prepared.totalDistanceMeters,
             totalTimeSeconds = prepared.totalTimeSeconds,
             estimatedArrival = prepared.estimatedArrival,
-            currentRoad = prepared.currentRoad
+            currentRoad = prepared.currentRoad,
+            destination = prepared.destination
         )
         // LibreHU fork: whether the projection is on screen, so LibreHU Launcher shows its direction popup only over
         // other screens (Android Auto already shows the maneuver there).
         intent.putExtra(EXTRA_LIBREHU_PROJECTION_ON_SCREEN, AapProjectionActivity.isForeground)
+        val appContext = context.applicationContext
         // LibreHU fork: the permission this package declares (signature), held by the LibreHU apps; the contract's
         // name is Open Headunit's own package, which this one cannot declare beside it.
-        context.applicationContext.sendBroadcast(intent, "${com.andrerinas.openheadunit.BuildConfig.APPLICATION_ID}.permission.NAVIGATION_UPDATE")
+        appContext.sendBroadcast(intent, "${com.andrerinas.openheadunit.BuildConfig.APPLICATION_ID}.permission.NAVIGATION_UPDATE")
+        // An app the user named cannot hold the signature permission, so its copy goes without
+        // one. setPackage() makes that copy reach this one app and nothing else.
+        NavigationUpdateSharePolicy.targetPackages(
+            sharingAvailable = NavigationShareControl.isAvailable(),
+            chosenPackages = sharePackages(),
+            ownPackage = appContext.packageName.orEmpty()
+        ).forEach { target ->
+            appContext.sendBroadcast(Intent(intent).setPackage(target))
+        }
     }
 
     fun showNotificationForSnapshot(snapshot: NavigationSnapshot, distanceMeters: Int?) {
@@ -178,6 +194,7 @@ class AapNavigationHelper(
 
         val road = NavigationRoadPolicy.maneuverRoad(state, detail).orEmpty()
         val currentRoad = NavigationRoadPolicy.currentRoad(currentPosition).orEmpty()
+        val destination = NavigationRoadPolicy.destination(state).orEmpty()
 
         val maneuverType = state?.stepsList?.firstOrNull()
             ?.takeIf { it.hasManeuver() }
@@ -227,6 +244,7 @@ class AapNavigationHelper(
             timeSeconds = timeSeconds,
             road = road,
             currentRoad = currentRoad,
+            destination = destination,
             nextEventType = nextEventType,
             actionText = actionText,
             turnSide = turnSide,
@@ -271,13 +289,7 @@ class AapNavigationHelper(
         }
     }
 
-    private fun formatDistance(meters: Int): String {
-        return if (meters < 1000) {
-            context.getString(R.string.night_overlay_meters, meters)
-        } else {
-            context.getString(R.string.night_overlay_kilometers, meters / 1000.0)
-        }
-    }
+    private fun formatDistance(meters: Int): String = NightOverlayDistance.format(context, meters)
 
     private fun extractRouteNumber(currentRoad: String, nextRoad: String): String? {
         val roadText = listOf(currentRoad, nextRoad)

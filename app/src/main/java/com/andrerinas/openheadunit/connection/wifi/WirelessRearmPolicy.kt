@@ -22,6 +22,8 @@ object WirelessRearmPolicy {
         val wifiConnectionMode: WifiLauncherMode,
         val helperConnectionStrategy: HelperStrategy,
         val nativeApStrategy: NativeStrategy,
+        /** Which hotspot the Native Hotspot transport runs on, fixed when its launcher is built. */
+        val useSystemHotspot: Boolean,
         val bluetoothManagerServiceName: String,
         /** Whether WiFi is one of the chosen connection modes; unchecking it stops the stack. */
         val wirelessSelected: Boolean,
@@ -32,6 +34,7 @@ object WirelessRearmPolicy {
         val externalBtZbtTransport: Boolean,
         val externalBtBlinkTransport: Boolean,
         val externalBtZjSocketTransport: Boolean,
+        val externalBtSudingTransport: Boolean,
         val nativeAaIgnoreExternalBt: Boolean,
         /** A saved relay overrides the switches above at the handshake's start. */
         val esp32Relay: Boolean,
@@ -48,6 +51,7 @@ object WirelessRearmPolicy {
         wifiConnectionMode = settings.wifiConnectionMode,
         helperConnectionStrategy = settings.helperConnectionStrategy,
         nativeApStrategy = settings.nativeApStrategy,
+        useSystemHotspot = settings.useSystemHotspot,
         bluetoothManagerServiceName = settings.bluetoothManagerServiceName,
         wirelessSelected = settings.showsWifi(),
         wifiDirectBand = settings.wifiDirectBand,
@@ -55,6 +59,7 @@ object WirelessRearmPolicy {
         externalBtZbtTransport = settings.externalBtZbtTransport,
         externalBtBlinkTransport = settings.externalBtBlinkTransport,
         externalBtZjSocketTransport = settings.externalBtZjSocketTransport,
+        externalBtSudingTransport = settings.externalBtSudingTransport,
         nativeAaIgnoreExternalBt = settings.nativeAaIgnoreExternalBt,
         nativeAaEnableBluetooth = settings.nativeAaEnableBluetooth,
         esp32Relay = esp32Relay,

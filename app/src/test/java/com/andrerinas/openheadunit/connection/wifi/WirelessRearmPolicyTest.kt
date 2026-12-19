@@ -12,6 +12,7 @@ class WirelessRearmPolicyTest {
         mode: WifiLauncherMode = WifiLauncherMode.NATIVE,
         helper: HelperStrategy = HelperStrategy.NEARBY_DEVICES,
         native: NativeStrategy = NativeStrategy.WIFI_DIRECT,
+        systemHotspot: Boolean = false,
         bluetoothService: String = "bluetooth_manager",
         wirelessSelected: Boolean = true,
         band: Int = 0,
@@ -19,6 +20,7 @@ class WirelessRearmPolicyTest {
         zbtTransport: Boolean = false,
         blinkTransport: Boolean = false,
         zjSocketTransport: Boolean = false,
+        sudingTransport: Boolean = false,
         ignoreExternalBt: Boolean = false,
         esp32Relay: Boolean = false,
         autoEnableHotspot: Boolean = false,
@@ -27,6 +29,7 @@ class WirelessRearmPolicyTest {
         wifiConnectionMode = mode,
         helperConnectionStrategy = helper,
         nativeApStrategy = native,
+        useSystemHotspot = systemHotspot,
         bluetoothManagerServiceName = bluetoothService,
         wirelessSelected = wirelessSelected,
         wifiDirectBand = band,
@@ -34,6 +37,7 @@ class WirelessRearmPolicyTest {
         externalBtZbtTransport = zbtTransport,
         externalBtBlinkTransport = blinkTransport,
         externalBtZjSocketTransport = zjSocketTransport,
+        externalBtSudingTransport = sudingTransport,
         nativeAaIgnoreExternalBt = ignoreExternalBt,
         esp32Relay = esp32Relay,
         autoEnableHotspot = autoEnableHotspot,
@@ -73,6 +77,16 @@ class WirelessRearmPolicyTest {
         )
     }
 
+    /** The remedy the local hotspot's failure banner names has to reach the launcher by itself. */
+    @Test
+    fun `the system hotspot choice re-arms in both directions`() {
+        val local = config(native = NativeStrategy.HOTSPOT)
+        val system = config(native = NativeStrategy.HOTSPOT, systemHotspot = true)
+        assertTrue(WirelessRearmPolicy.requiresRearm(local, system))
+        assertTrue(WirelessRearmPolicy.requiresRearm(system, local))
+        assertFalse(WirelessRearmPolicy.requiresRearm(system, config(native = NativeStrategy.HOTSPOT, systemHotspot = true)))
+    }
+
     @Test
     fun `the Bluetooth service name re-arms`() {
         assertTrue(
@@ -105,6 +119,7 @@ class WirelessRearmPolicyTest {
     @Test
     fun `the external Bluetooth module transport re-arms`() {
         assertTrue(WirelessRearmPolicy.requiresRearm(config(), config(zbtTransport = true)))
+        assertTrue(WirelessRearmPolicy.requiresRearm(config(), config(sudingTransport = true)))
     }
 
     @Test
