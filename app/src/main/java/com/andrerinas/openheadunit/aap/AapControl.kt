@@ -674,8 +674,12 @@ internal class AapControlGateway(
             Channel.ID_SEN -> return sensorControl.execute(message)
             // LibreHU fork: the LibreHU pairing assistance (bonds a new phone from the head unit, sends the comparison
             // number) answers when it is on; otherwise Open Headunit's GAL Bluetooth service reports existing bonds.
-            Channel.ID_BTH -> return if (bluetoothControl.handlesPairing) bluetoothControl.execute(message)
-                else aapTransport.bluetoothControl.execute(message)
+            // Any other AapControl given here (tests) always answers.
+            Channel.ID_BTH -> return if (bluetoothControl !is AapBluetoothControl || bluetoothControl.handlesPairing) {
+                bluetoothControl.execute(message)
+            } else {
+                aapTransport.bluetoothControl.execute(message)
+            }
             Channel.ID_VID, Channel.ID_VID2, Channel.ID_AUD, Channel.ID_AU1, Channel.ID_AU2, Channel.ID_MIC ->
                 return mediaControl.execute(message)
         }
