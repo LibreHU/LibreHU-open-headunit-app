@@ -94,7 +94,8 @@ class CarPlayIdentityFileTest {
     }
 
     @Test
-    @Config(application = Application::class, sdk = [23, 35])
+    // LibreHU fork: 28 (the fork's minSdk) instead of upstream's 23.
+    @Config(application = Application::class, sdk = [28, 35])
     fun `on API 21 and later the app keeps backup on, as before`() {
         assertTrue(CarPlayIdentityFile.backupAllowed(context))
     }
