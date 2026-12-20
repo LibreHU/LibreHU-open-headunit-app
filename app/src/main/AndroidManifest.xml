@@ -143,9 +143,9 @@
         android:name=".App"
         android:allowBackup="@bool/allow_backup"
         android:hardwareAccelerated="true"
-        android:icon="@mipmap/ic_launcher_beta"
+        android:icon="@mipmap/librehu_m3_icon"
         android:label="@string/librehu_app_label"
-        android:roundIcon="@mipmap/ic_launcher_beta"
+        android:roundIcon="@mipmap/librehu_m3_icon"
         android:largeHeap="true"
         android:supportsRtl="true"
         tools:ignore="GoogleAppIndexingWarning">
