@@ -2436,6 +2436,15 @@ class WifiDirectManager(private val context: Context) : WifiP2pManager.Connectio
         // a rig, and a group made after the write must be the one the write asked for.
         val appSettings = App.provide(context).settings
         val preference = P2pBandPreference.fromSetting(appSettings.wifiDirectBand)
+        if (LegacyGroupPolicy.useFrameworkGroup(preference, appSettings.fiveGhzChannel)) {
+            // Both the band request and the named fallback need groupAdd_1_2.
+            namedFallbackRefused = true
+            bandedRefusalPending = false
+            ConnectionStageTracker.report(ConnectionStage.CREATING_NETWORK)
+            AppLog.i("WifiDirectManager: legacy supplicant, using the framework group directly.")
+            standardCreateGroup(mgr, ch, 0, NATIVE_GROUP_MODE_STANDARD_LEGACY)
+            return
+        }
         // Read per attempt like the setting above, and for the same reason: this is cheap, and a
         // value cached at construction would outlive a WiFi service that came up later.
         val supports5Ghz = WifiBandCapability.supports5Ghz(context)

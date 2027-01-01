@@ -117,7 +117,12 @@ object StationStandDown {
             try {
                 val settings = App.provide(context).settings
                 val networkId = settings.stationStandDownNetworkId
-                val mode = StationStandDownMode.fromSetting(settings.stationStandDownMode)
+                val mode = LegacyGroupPolicy.stationMode(
+                    StationStandDownMode.fromSetting(settings.stationStandDownMode),
+                    LegacyGroupPolicy.useFrameworkGroup(
+                        P2pBandPreference.fromSetting(settings.wifiDirectBand), settings.fiveGhzChannel
+                    )
+                )
                 val now = SystemClock.elapsedRealtime()
                 val associated = isStillAssociated(context)
                 val decision = StationStandDownReassertPolicy.decide(
@@ -277,7 +282,12 @@ object StationStandDown {
             val associated = info?.supplicantState == SupplicantState.COMPLETED
             val networkId = info?.networkId ?: -1
             val overlay = AppPermissions.isOverlayGranted(context)
-            val mode = StationStandDownMode.fromSetting(settings.stationStandDownMode)
+            val mode = LegacyGroupPolicy.stationMode(
+                StationStandDownMode.fromSetting(settings.stationStandDownMode),
+                LegacyGroupPolicy.useFrameworkGroup(
+                    P2pBandPreference.fromSetting(settings.wifiDirectBand), settings.fiveGhzChannel
+                )
+            )
             val supports5Ghz = WifiBandCapability.supports5Ghz(context)
             val groupBand = P2pBandPreference.fromSetting(settings.wifiDirectBand)
             val stationFrequency = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
